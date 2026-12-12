@@ -1,0 +1,24 @@
+{
+  "name": "shokugyo-80sec",
+  "version": "1.0.0",
+  "description": "職業人生80秒：就活生向けローポリ3Dキャリア動画",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts CareerLife --gl=swangle",
+    "ep": "node scripts/render.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.187.0"
+  }
+}
