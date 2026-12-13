@@ -324,7 +324,10 @@ const SoundTrack: React.FC<{ ep: Episode }> = ({ ep }) => {
   );
 };
 
-export const CareerVideo: React.FC<{ episode: Episode }> = ({ episode: ep }) => (
+// --props に台本JSON（平らな形）を直接渡しても、{ episode: ... } の形でも動くようにする
+export const CareerVideo: React.FC<{ episode?: Episode } & Partial<Episode>> = (props) => {
+  const ep: Episode = props.job && props.stages ? (props as Episode) : (props.episode as Episode);
+  return (
   <AbsoluteFill style={{ background: BG, fontFamily: FONT }}>
     <SoundTrack ep={ep} />
     <Sequence durationInFrames={HOOK}>
@@ -339,4 +342,5 @@ export const CareerVideo: React.FC<{ episode: Episode }> = ({ episode: ep }) => 
       <OutroScene ep={ep} />
     </Sequence>
   </AbsoluteFill>
-);
+  );
+};
