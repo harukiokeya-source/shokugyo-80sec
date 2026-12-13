@@ -11,6 +11,12 @@
   laptop（机とPC）/ papers（夜の書類の山）/ team（後輩に指示）/ chart（伸びる棒グラフ）/ building（高層ビル群）/ fork（分かれ道）/ sunset（夕日）
 - ステージは必ず7つ。年齢は22歳から始め、最後は60歳前後
 
+## 音（BGM・効果音）
+- 動画には必ずBGMと効果音を入れる（2026-12-13〜。001-kaikeishi は無音版で投稿済み）
+- 音源は `public/audio/*.mp3`。`python3 scripts/make_audio.py` で数式から合成した自作音源なので権利の心配なし。外部の音源は使わない
+- 鳴らす位置は `src/CareerVideo.tsx` の `SoundTrack`：フック＝ドン、各ステージ頭＝シュッ、文字＝ポン、年収＝チャリン、メーター＝カチ、アウトロ＝チャイム。BGM音量は `BGM_VOL`
+- `npm run ep` は80秒に加えて、音声トラックがあること・無音でないことも確認する。失敗したら投稿しない
+
 ## 台本JSONのルール
 - `job`（職種）、`sub`（ルート）、`accent`（職種ごとに色を変える）、`hook`（\nで3行に改行）、`stages`×7、`outro`、`choices`（A/B/Cの3つ）、`cta`、`note`
 - stage：`age`, `title`, `lines`（2行、各20字以内）, `salary`（15字以内）, `busy`/`fun`（1〜5）, `hair`（年齢とともに黒→白髪）, `prop`, `image`（null）

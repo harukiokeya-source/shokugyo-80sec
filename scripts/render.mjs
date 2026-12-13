@@ -33,3 +33,17 @@ if (Math.abs(parseFloat(dur) - 80) > 0.5) {
   console.error("長さが80秒ではありません");
   process.exit(1);
 }
+
+// 仕上がりチェック：音声（BGM・効果音）が入っているか
+const streams = execSync(`ffprobe -v error -show_entries stream=codec_type -of csv=p=0 out/${id}.mp4`).toString();
+if (!streams.includes("audio")) {
+  console.error("音声トラックがありません（public/audio/ と CareerVideo.tsx の SoundTrack を確認）");
+  process.exit(1);
+}
+const vol = execSync(`ffmpeg -hide_banner -i out/${id}.mp4 -af volumedetect -vn -f null - 2>&1`).toString();
+const mean = parseFloat((vol.match(/mean_volume: (-?[\d.]+) dB/) || [])[1]);
+console.log(`audio mean_volume: ${mean} dB`);
+if (!(mean > -45)) {
+  console.error("音声がほぼ無音です");
+  process.exit(1);
+}

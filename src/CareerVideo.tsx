@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Easing,
+  Html5Audio,
   Img,
   interpolate,
   Sequence,
@@ -268,8 +269,64 @@ const OutroScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   );
 };
 
+/* ---------- 音（BGM・効果音）：音源は scripts/make_audio.py で生成 ---------- */
+
+const BGM_VOL = 0.32;
+
+const SE: React.FC<{ at: number; src: string; vol: number }> = ({ at, src, vol }) => (
+  <Sequence from={at} durationInFrames={60} layout="none">
+    <Html5Audio src={staticFile(`audio/${src}.mp3`)} volume={vol} />
+  </Sequence>
+);
+
+// ステージ内の効果音（StageSceneの文字が出るタイミングに合わせる）
+const StageSounds: React.FC<{ st: Stage }> = ({ st }) => (
+  <>
+    <SE at={0} src="se_whoosh" vol={0.5} />
+    <SE at={4} src="se_pop" vol={0.45} />
+    <SE at={22} src="se_pop" vol={0.3} />
+    <SE at={52} src="se_pop" vol={0.3} />
+    <SE at={90} src="se_coin" vol={0.4} />
+    {[1, 2, 3, 4, 5].filter((i) => i <= st.busy).map((i) => (
+      <SE key={`b${i}`} at={120 + i * 3} src="se_tick" vol={0.18} />
+    ))}
+    {[1, 2, 3, 4, 5].filter((i) => i <= st.fun).map((i) => (
+      <SE key={`f${i}`} at={130 + i * 3} src="se_tick" vol={0.18} />
+    ))}
+  </>
+);
+
+const SoundTrack: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <>
+      <Html5Audio
+        src={staticFile("audio/bgm.mp3")}
+        volume={(f) =>
+          BGM_VOL * interpolate(f, [0, 8, durationInFrames - 45, durationInFrames], [0, 1, 1, 0], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        }
+      />
+      <SE at={0} src="se_hook" vol={0.6} />
+      {ep.stages.map((st, i) => (
+        <Sequence key={i} from={HOOK + i * STAGE} durationInFrames={STAGE} layout="none">
+          <StageSounds st={st} />
+        </Sequence>
+      ))}
+      <Sequence from={HOOK + STAGE * ep.stages.length} durationInFrames={OUTRO} layout="none">
+        <SE at={0} src="se_whoosh" vol={0.5} />
+        <SE at={20} src="se_outro" vol={0.5} />
+        <SE at={45} src="se_pop" vol={0.35} />
+      </Sequence>
+    </>
+  );
+};
+
 export const CareerVideo: React.FC<{ episode: Episode }> = ({ episode: ep }) => (
   <AbsoluteFill style={{ background: BG, fontFamily: FONT }}>
+    <SoundTrack ep={ep} />
     <Sequence durationInFrames={HOOK}>
       <HookScene ep={ep} />
     </Sequence>
