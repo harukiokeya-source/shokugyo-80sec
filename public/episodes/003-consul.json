@@ -1,0 +1,114 @@
+{
+  "job": "外資系戦略コンサル",
+  "sub": "新卒アナリストルート",
+  "accent": "#3FB6A8",
+  "hook": "Up or Outの\n世界を\n80秒で",
+  "stages": [
+    {
+      "age": 22,
+      "title": "入社・アナリスト",
+      "lines": [
+        "リサーチと分析と資料づくり",
+        "数ヶ月ごとに業界が変わる"
+      ],
+      "salary": "600〜900万円",
+      "busy": 5,
+      "fun": 3,
+      "hair": "#1d1d1f",
+      "prop": "laptop",
+      "image": null
+    },
+    {
+      "age": 25,
+      "title": "Up or Outの壁",
+      "lines": [
+        "報告前は夜遅くまで資料修正",
+        "評価が昇進を左右する世界"
+      ],
+      "salary": "評価で差がつく",
+      "busy": 5,
+      "fun": 3,
+      "hair": "#1d1d1f",
+      "prop": "papers",
+      "image": null
+    },
+    {
+      "age": 27,
+      "title": "コンサルタント",
+      "lines": [
+        "仮説を立てて論点を任される",
+        "後輩アナリストも指導"
+      ],
+      "salary": "900〜1,500万円",
+      "busy": 4,
+      "fun": 4,
+      "hair": "#1d1d1f",
+      "prop": "team",
+      "image": null
+    },
+    {
+      "age": 31,
+      "title": "マネージャー",
+      "lines": [
+        "プロジェクト全体を動かす",
+        "経営陣と直接ディスカッション"
+      ],
+      "salary": "1,500〜2,000万円",
+      "busy": 5,
+      "fun": 4,
+      "hair": "#1d1d1f",
+      "prop": "chart",
+      "image": null
+    },
+    {
+      "age": 35,
+      "title": "残るか、出るか",
+      "lines": [
+        "パートナーを目指して残るか",
+        "事業会社や起業へ転身するか"
+      ],
+      "salary": "ルートで大きく変化",
+      "busy": 4,
+      "fun": 4,
+      "hair": "#2a2a2a",
+      "prop": "fork",
+      "image": null
+    },
+    {
+      "age": 42,
+      "title": "パートナー",
+      "lines": [
+        "自ら案件を獲得してくる",
+        "ファームの経営側に回る"
+      ],
+      "salary": "2,500万円〜",
+      "busy": 4,
+      "fun": 5,
+      "hair": "#6b6b6b",
+      "prop": "building",
+      "image": null
+    },
+    {
+      "age": 60,
+      "title": "その後の人生",
+      "lines": [
+        "経営者や顧問として活躍",
+        "培った思考力は一生モノ"
+      ],
+      "salary": "ルート次第",
+      "busy": 2,
+      "fun": 4,
+      "hair": "#bdbdbd",
+      "prop": "sunset",
+      "image": null
+    }
+  ],
+  "outro": "あなたなら\nどのルートに進む？",
+  "choices": [
+    "A パートナー",
+    "B 事業会社",
+    "C 起業"
+  ],
+  "cta": "コメントで教えて／毎朝ちがう職業を投稿中",
+  "note": "※年収は戦略コンサルの一般的な目安。会社・評価で変わります"
+}
